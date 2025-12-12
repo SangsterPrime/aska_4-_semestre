@@ -58,8 +58,12 @@ export function AuthProvider({ children }) {
         localStorage.removeItem('usuario');
     };
 
+    const isAdmin = () => {
+        return user && user.idRol && user.idRol.nombreRol === 'ADMIN';
+    };
+
     return (
-        <AuthContext.Provider value={{ user, login, register, logout, loading }}>
+        <AuthContext.Provider value={{ user, login, register, logout, loading, isAdmin }}>
             {!loading && children}
         </AuthContext.Provider>
     );
