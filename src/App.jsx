@@ -1,5 +1,5 @@
-import { Route, Routes } from 'react-router-dom'
-import Home from './pages/Home'
+import { Route, Routes } from 'react-router-dom';
+import Home from './pages/Home';
 import ParticleBackground from './components/templates/ParticleBackground.jsx';
 import Header from './components/organisms/Header.jsx';
 import Footer from './components/organisms/Footer.jsx';
@@ -11,6 +11,7 @@ import Register from './pages/Register.jsx';
 import Div from './components/atoms/Div.jsx';
 import Carrito from './pages/Carrito.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Admin from './pages/Admin.jsx';
 
 function App() {
     return (
@@ -27,13 +28,14 @@ function App() {
                         <Route path="/carrito" element={<Carrito />} />
                         <Route path="/login" element={<Login />} />
                         <Route path="/register" element={<Register />} />
+                        <Route path="/admin" element={<Admin />} />
                         <Route path="*" element={<NotFound />} />
                     </Routes>
                 </main>
                 <Footer />
             </Div>
         </Div>
-    )
+    );
 }
 
-export default App
+export default App;

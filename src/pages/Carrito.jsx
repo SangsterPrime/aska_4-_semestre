@@ -3,11 +3,15 @@ import Text from '../components/atoms/Text.jsx';
 import Button from '../components/atoms/Button.jsx';
 import Image from '../components/atoms/Image.jsx';
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Alert from '../components/molecules/Alert.jsx';
 import { useCart } from '../components/templates/CartProvider.jsx';
+import { useAuth } from '../components/templates/AuthProvider.jsx';
 
 function Carrito() {
   const { items, updateQuantity, removeFromCart, clearCart, total } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [showAlert, setShowAlert] = useState(false);
   const [alertMsg, setAlertMsg] = useState('');
 
@@ -68,6 +72,10 @@ function Carrito() {
             <Text className="font-heading text-xl font-bold">${total.toFixed(2)}</Text>
           </Div>
           <Button className="w-full bg-button-success" onClick={() => {
+            if (!user) {
+              navigate('/login');
+              return;
+            }
             // Simular pago: vaciar carrito y mostrar alerta
             clearCart();
             setAlertMsg('Compra realizada con éxito');
